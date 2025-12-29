@@ -1,0 +1,450 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Georgia", serif;
+  background: linear-gradient(135deg, #2d1b1b 0%, #4a2c2c 50%, #3d2424 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Contenedores de animaciones */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Estrellas cayendo */
+.star {
+  position: absolute;
+  background: white;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: fall linear infinite;
+  opacity: 0;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Notas musicales cayendo */
+.music-note {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0;
+  animation: noteFall linear infinite;
+  pointer-events: none;
+  text-shadow: 0 0 3px rgba(210, 180, 140, 0.5);
+}
+
+@keyframes noteFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Contenedor principal */
+main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  max-width: 600px;
+  width: 100%;
+  background: rgba(255, 245, 235, 0.98);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(210, 180, 140, 0.3);
+  animation: cardEntrance 0.8s ease-out;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Elementos decorativos en esquinas */
+.corner-decoration {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  opacity: 0.1;
+}
+
+.corner-top-left {
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, #d2b48c 0%, transparent 100%);
+}
+
+.corner-bottom-right {
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(-45deg, #d2b48c 0%, transparent 100%);
+}
+
+/* Badge de fecha */
+.date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(210, 180, 140, 0.3);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6b4423;
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sparkle {
+  display: inline-block;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3) rotate(180deg);
+    opacity: 0.7;
+  }
+}
+
+/* Título */
+h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #8b4513;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  animation: fadeInDown 0.8s ease-out 0.3s both;
+}
+
+.title-word {
+  display: block;
+}
+
+.italic-word {
+  font-style: italic;
+  color: #a0522d;
+}
+
+/* Contenedor de imagen del violonchelo */
+.cello-container {
+  text-align: center;
+  margin: 2rem 0;
+  animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cello-image {
+  width: 120px;
+  height: 180px;
+  transition: transform 0.5s ease;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.card:hover .cello-image {
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* Divisor con corazón */
+.heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0;
+  animation: fadeIn 0.8s ease-out 0.5s both;
+}
+
+.divider-line {
+  height: 1px;
+  width: 4rem;
+  background: linear-gradient(to right, transparent, #d2b48c);
+}
+
+.divider-line-left {
+  background: linear-gradient(to left, transparent, #d2b48c);
+}
+
+.heart {
+  color: #c85a54;
+  font-size: 1.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* Sección de mensajes */
+.message-section {
+  text-align: center;
+  margin: 2rem 0;
+  animation: fadeIn 0.8s ease-out 0.6s both;
+}
+
+.main-message {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #4a2c2c;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.subtitle-message {
+  font-size: 1.1rem;
+  color: #6b4423;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Contenedor del botón */
+.button-container {
+  text-align: center;
+  margin: 2rem 0;
+  animation: fadeIn 0.8s ease-out 0.7s both;
+}
+
+button {
+  background: #8b4513;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(139, 69, 19, 0.4);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Georgia", serif;
+}
+
+button:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 69, 19, 0.6);
+  background: #a0522d;
+}
+
+button:active {
+  transform: scale(0.98) translateY(0);
+}
+
+/* Mensaje especial */
+.special-message {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(210, 180, 140, 0.2);
+  border-radius: 15px;
+  border: 1px solid rgba(210, 180, 140, 0.3);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.special-message p {
+  font-size: 1.1rem;
+  color: #4a2c2c;
+  line-height: 1.7;
+}
+
+.highlight {
+  font-weight: bold;
+  color: #8b4513;
+}
+
+.signature {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #8b4513;
+  font-size: 1.2rem;
+}
+
+/* Notas musicales decorativas */
+.musical-notes {
+  text-align: center;
+  margin-top: 2rem;
+  opacity: 0.4;
+  font-size: 2rem;
+  animation: fadeIn 0.8s ease-out 0.8s both;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Diseño responsivo para móvil */
+@media (max-width: 768px) {
+  .card {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .main-message {
+    font-size: 1.3rem;
+  }
+
+  .subtitle-message {
+    font-size: 1rem;
+  }
+
+  button {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .cello-image {
+    width: 100px;
+    height: 150px;
+  }
+
+  .date-badge {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+    border-radius: 15px;
+  }
+
+  .main-message {
+    font-size: 1.2rem;
+  }
+
+  .subtitle-message {
+    font-size: 0.95rem;
+  }
+
+  .special-message p {
+    font-size: 1rem;
+  }
+
+  .cello-image {
+    width: 90px;
+    height: 135px;
+  }
+}

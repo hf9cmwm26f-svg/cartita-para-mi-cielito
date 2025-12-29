@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Día del Violonchelo - Para el Amor de Mi Vida</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Contenedor de estrellas -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Contenedor de notas musicales -->
+    <div class="stars-container" id="musicNotesContainer"></div>
+
+    <main>
+        <div class="card">
+            <!-- Decoraciones en esquinas -->
+            <div class="corner-decoration corner-top-left"></div>
+            <div class="corner-decoration corner-bottom-right"></div>
+
+            <!-- Fecha -->
+            <div style="text-align: center;">
+                <div class="date-badge">
+                    <span class="sparkle">✨</span>
+                    <span>29 de Diciembre de 2025</span>
+                    <span class="sparkle">✨</span>
+                </div>
+            </div>
+
+            <!-- Título -->
+            <h1>
+                <span class="title-word">Día del</span>
+                <span class="title-word italic-word">Violonchelo</span>
+            </h1>
+
+            <!-- Imagen del violonchelo -->
+            <div class="cello-container">
+                <img src="/elegant-cello-instrument-musical-warm-tones.jpg" alt="Violonchelo" class="cello-image">
+            </div>
+
+            <!-- Divisor con corazón -->
+            <div class="heart-divider">
+                <div class="divider-line divider-line-left"></div>
+                <span class="heart">❤️</span>
+                <div class="divider-line"></div>
+            </div>
+
+            <!-- Mensajes principales -->
+            <div class="message-section">
+                <p class="main-message">Para el amor de mi vida</p>
+                <p class="subtitle-message">
+                    Como las cuerdas de un violonchelo que vibran en perfecta armonía, así vibra mi corazón cuando estás cerca.
+                </p>
+                <p class="subtitle-message">
+                    Tu música es la melodía más hermosa que mis oídos han escuchado, y tu amor es la sinfonía que le da sentido a mi existencia.
+                </p>
+            </div>
+
+            <!-- Botón interactivo -->
+            <div class="button-container">
+                <button id="specialButton" onclick="toggleMessage()">
+                    <span>♪</span>
+                    <span id="buttonText">Mensaje especial</span>
+                </button>
+            </div>
+
+            <!-- Mensaje especial (oculto inicialmente) -->
+            <div id="specialMessage" class="special-message hidden">
+                <p>
+                    En este día tan especial, quiero celebrar no solo tu pasión por la música, sino también el privilegio de ser testigo de tu arte y de tu alma. Cada nota que tocas es un regalo para el mundo, pero para mí, 
+                    <span class="highlight">eres tú el regalo más preciado</span>. Te amo más que a las palabras, más que a las notas, más que a todo lo que existe.
+                    <span class="signature">Feliz Día del Violonchelo, mi amor ❤️🎻</span>
+                </p>
+            </div>
+
+            <!-- Notas musicales decorativas -->
+            <div class="musical-notes">
+                ♪ <span style="font-size: 2.5rem; color: #8b4513;">♫</span> ♪
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Crear estrellas cayendo
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const numberOfStars = 50;
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Tamaños variados de estrellas
+                const size = Math.random() * 8 + 4;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                // Posición horizontal aleatoria
+                star.style.left = Math.random() * 100 + '%';
+                
+                // Duración de animación aleatoria
+                const duration = Math.random() * 10 + 8;
+                star.style.animationDuration = duration + 's';
+                
+                // Delay aleatorio para que no caigan todas a la vez
+                star.style.animationDelay = Math.random() * 10 + 's';
+                
+                container.appendChild(star);
+            }
+        }
+
+        // Crear notas musicales cayendo
+        function createMusicNotes() {
+            const container = document.getElementById('musicNotesContainer');
+            const notes = ['♪', '♫', '♬', '♩'];
+            const numberOfNotes = 20;
+
+            for (let i = 0; i < numberOfNotes; i++) {
+                const note = document.createElement('div');
+                note.className = 'music-note';
+                note.textContent = notes[Math.floor(Math.random() * notes.length)];
+                
+                // Posición horizontal aleatoria
+                note.style.left = Math.random() * 100 + '%';
+                
+                // Tamaño variado
+                const size = Math.random() * 1.5 + 1;
+                note.style.fontSize = size + 'rem';
+                
+                // Duración de animación aleatoria
+                const duration = Math.random() * 12 + 10;
+                note.style.animationDuration = duration + 's';
+                
+                // Delay aleatorio
+                note.style.animationDelay = Math.random() * 8 + 's';
+                
+                // Color aleatorio entre tonos tierra
+                const colors = ['#d2b48c', '#c19a6b', '#a0522d', '#8b7355'];
+                note.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                container.appendChild(note);
+            }
+        }
+
+        // Toggle del mensaje especial
+        function toggleMessage() {
+            const message = document.getElementById('specialMessage');
+            const buttonText = document.getElementById('buttonText');
+            
+            if (message.classList.contains('hidden')) {
+                message.classList.remove('hidden');
+                buttonText.textContent = 'Cerrar mensaje';
+            } else {
+                message.classList.add('hidden');
+                buttonText.textContent = 'Mensaje especial';
+            }
+        }
+
+        // Inicializar animaciones al cargar la página
+        window.addEventListener('load', () => {
+            createStars();
+            createMusicNotes();
+        });
+    </script>
+</body>
+</html>
